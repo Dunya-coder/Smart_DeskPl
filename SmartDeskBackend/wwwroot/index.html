@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Smart Desk Dunya — 1-4 Sinflar Planshet Portali</title>
+  <!-- Tailwind CSS & Lucide Icons CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'cursive', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              yellow: '#FFD124',
+              orange: '#FF8811',
+              pink: '#FF4D80',
+              blue: '#3A86FF',
+              green: '#06D6A0',
+              purple: '#8338EC',
+              dark: '#1D2A44',
+              light: '#F8F9FE',
+            }
+          },
+          boxShadow: {
+            'kid': '0 8px 0px rgba(0, 0, 0, 0.12)',
+            'kid-active': '0 2px 0px rgba(0, 0, 0, 0.12)',
+            'card-pop': '0 15px 35px -5px rgba(58, 134, 255, 0.15), 0 5px 15px rgba(0,0,0,0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-kid { font-family: 'Fredoka', cursive, sans-serif; }
+    
+    /* 3D pushable button effect for kids on tablets */
+    .btn-push {
+      transition: all 0.1s ease;
+      position: relative;
+    }
+    .btn-push:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F4F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F7FC] text-[#2D3748] min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- ================= TOP HEADER (TABLET BAR) ================= -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-indigo-100 sticky top-0 z-50 px-4 md:px-8 py-3 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- LOGO -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+        <div class="w-12 h-12 bg-gradient-to-tr from-brand-orange to-brand-yellow rounded-2xl flex items-center justify-center shadow-lg shadow-amber-200">
+          <span class="text-2xl">🎒</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl md:text-2xl font-bold font-kid text-brand-dark tracking-tight">Smart Desk</h1>
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-300">1-4 Sinflar</span>
+          </div>
+          <p class="text-xs text-slate-400 font-bold tracking-wide">Maktab Plansheti • Beg'ubor Ta'lim</p>
+        </div>
+      </div>
+
+      <!-- USER PROFILE & REWARDS (TABLET STATUS) -->
+      <div id="topUserBar" class="flex items-center gap-3 md:gap-5">
+        <!-- Rewards counter for students -->
+        <div id="studentRewardsBadge" class="hidden sm:flex items-center gap-3 bg-amber-50 border-2 border-amber-200 px-4 py-1.5 rounded-2xl shadow-sm">
+          <div class="flex items-center gap-1.5 font-black text-amber-600">
+            <span class="text-lg">🪙</span>
+            <span id="userCoinsVal" class="text-base font-kid">0</span>
+          </div>
+          <div class="h-4 w-0.5 bg-amber-200"></div>
+          <div class="flex items-center gap-1.5 font-black text-purple-600">
+            <span class="text-lg">⭐</span>
+            <span id="userStarsVal" class="text-base font-kid">0</span>
+          </div>
+        </div>
+
+        <!-- User profile chip -->
+        <div id="userProfileChip" class="flex items-center gap-2.5 bg-white border-2 border-slate-200 hover:border-brand-blue pl-2 pr-4 py-1.5 rounded-2xl cursor-pointer shadow-sm transition">
+          <span id="userAvatarIcon" class="text-2xl">🦁</span>
+          <div class="text-left leading-tight hidden xs:block">
+            <div id="userNameText" class="font-bold text-sm text-brand-dark">Mehmon</div>
+            <div id="userRoleText" class="text-xs text-brand-blue font-bold">1-sinf o'quvchisi</div>
+          </div>
+        </div>
+
+        <!-- Switch user / login modal button -->
+        <button onclick="openLoginModal()" title="Profilni almashtirish" class="btn-push bg-slate-100 hover:bg-slate-200 p-2.5 rounded-xl text-slate-600 border border-slate-300">
+          <i data-lucide="user-cog" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= SUB-NAVIGATION (SMART DESK TABS) ================= -->
+  <nav class="bg-white border-b border-slate-200 px-4 py-2 sticky top-[73px] z-40">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      
+      <div class="flex items-center gap-2">
+        <button onclick="navigate('home')" id="tab-home" class="nav-tab active flex items-center gap-2 px-5 py-2.5 rounded-2xl font-kid text-base font-semibold transition border-2 border-brand-blue bg-blue-50 text-brand-blue">
+          <span>📚</span>
+          <span>Darsliklar (1-4 sinf)</span>
+        </button>
+        <button onclick="navigate('events')" id="tab-events" class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-2xl font-kid text-base font-semibold transition border-2 border-transparent text-slate-600 hover:bg-slate-50">
+          <span>🎪</span>
+          <span>Tadbirlar & Musobaqalar</span>
+        </button>
+        <button onclick="navigate('courses')" id="tab-courses" class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-2xl font-kid text-base font-semibold transition border-2 border-transparent text-slate-600 hover:bg-slate-50">
+          <span>🚀</span>
+          <span>To'garak & Premium Kurslar</span>
+        </button>
+        <button onclick="navigate('leaderboard')" id="tab-leaderboard" class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-2xl font-kid text-base font-semibold transition border-2 border-transparent text-slate-600 hover:bg-slate-50">
+          <span>🏆</span>
+          <span>Peshqadamlar</span>
+        </button>
+      </div>
+
+      <!-- Teacher tools button (shown always or on role) -->
+      <div class="flex items-center gap-2">
+        <button onclick="navigate('teacher')" id="tab-teacher" class="btn-push flex items-center gap-2 px-4 py-2 rounded-2xl font-kid text-sm font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md">
+          <span>👩‍🏫</span>
+          <span>Ustoz Paneli</span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT WRAPPER ================= -->
+  <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8">
+
+    <!-- HERO NOTIFICATION / BANNER FOR TABLET -->
+    <div class="mb-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden shadow-xl shadow-indigo-100">
+      <div class="absolute -right-8 -bottom-10 text-9xl opacity-20 pointer-events-none select-none">📖</div>
+      <div class="relative z-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+          <span>✨</span> Smart Desk Yangiligi
+        </div>
+        <h2 class="text-2xl md:text-3xl font-kid font-bold leading-tight mb-2">
+          Og'ir sumkalar endi o'tmishda! 🎒❌
+        </h2>
+        <p class="text-blue-100 text-sm md:text-base font-medium mb-4">
+          Barcha 1, 2, 3 va 4-sinf darsliklari ushbu planshetingizga yuklangan. Uydan kitob tashimang, barcha darslarni bevosita parta ustida ochib o'qing!
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="filterGrade(1)" class="btn-push bg-amber-400 hover:bg-amber-300 text-slate-900 font-kid font-bold px-4 py-2 rounded-xl text-sm shadow-kid">
+            1-Sinf
+          </button>
+          <button onclick="filterGrade(2)" class="btn-push bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-kid font-bold px-4 py-2 rounded-xl text-sm shadow-kid">
+            2-Sinf
+          </button>
+          <button onclick="filterGrade(3)" class="btn-push bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-kid font-bold px-4 py-2 rounded-xl text-sm shadow-kid">
+            3-Sinf
+          </button>
+          <button onclick="filterGrade(4)" class="btn-push bg-rose-400 hover:bg-rose-300 text-slate-900 font-kid font-bold px-4 py-2 rounded-xl text-sm shadow-kid">
+            4-Sinf
+          </button>
+          <button onclick="filterGrade(0)" class="btn-push bg-white/20 hover:bg-white/30 text-white font-kid font-semibold px-4 py-2 rounded-xl text-sm">
+            Hammasi (1-4)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW 1: BOOKS (DARSLIKLAR) ================= -->
+    <section id="view-home" class="page-view">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-2xl font-bold font-kid text-brand-dark flex items-center gap-2">
+            <span>📚</span> Darsliklar Javoni
+            <span id="currentGradeBadge" class="bg-blue-100 text-brand-blue text-xs font-bold px-3 py-1 rounded-xl">Barcha sinflar</span>
+          </h3>
+          <p class="text-slate-500 text-sm">Kerakli kitob ustiga bosing va o'qishni boshlang</p>
+        </div>
+
+        <!-- Subject quick filter -->
+        <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1">
+          <button onclick="filterSubject('')" class="subj-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-blue text-white transition">Barchasi</button>
+          <button onclick="filterSubject('Matematika')" class="subj-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">Matematika</button>
+          <button onclick="filterSubject('Ona tili')" class="subj-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">Ona tili</button>
+          <button onclick="filterSubject('Tabiiy fan')" class="subj-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">Tabiiy fan</button>
+          <button onclick="filterSubject('Chet tili')" class="subj-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">Ingliz tili</button>
+        </div>
+      </div>
+
+      <!-- BOOKS GRID -->
+      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Dynamically filled with book cards -->
+        <div class="col-span-full py-16 text-center text-slate-400 font-bold animate-pulse">
+          Kitoblar yuklanmoqda... ⏳
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: EVENTS (TADBIRLAR & MUSOBAQALAR) ================= -->
+    <section id="view-events" class="page-view hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-2xl font-bold font-kid text-brand-dark flex items-center gap-2">
+            <span>🎪</span> Maktab Tadbirlari & Musobaqalar
+          </h3>
+          <p class="text-slate-500 text-sm">Ustozlar tomonidan o'quvchilar uchun tashkil etilgan faoliyatlar</p>
+        </div>
+        <button onclick="openCreateEventModal()" class="btn-push flex items-center gap-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-kid font-bold px-4 py-2.5 rounded-2xl shadow-kid text-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Yangi Tadbir Qo'shish</span>
+        </button>
+      </div>
+
+      <!-- Events List -->
+      <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: PREMIUM COURSES (QO'SHIMCHA TO'GARAKLAR) ================= -->
+    <section id="view-courses" class="page-view hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-2xl font-bold font-kid text-brand-dark flex items-center gap-2">
+            <span>🚀</span> Darsdan Tashqari To'garaklar & Premium Kurslar
+          </h3>
+          <p class="text-slate-500 text-sm">Ustozlar taklif qilgan maxsus qobiliyat rivojlantiruvchi kurslar</p>
+        </div>
+        <button onclick="openCreateCourseModal()" class="btn-push flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-kid font-bold px-4 py-2.5 rounded-2xl shadow-kid text-sm">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Kurs Taklif Qilish</span>
+        </button>
+      </div>
+
+      <!-- Courses Grid -->
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: LEADERBOARD ================= -->
+    <section id="view-leaderboard" class="page-view hidden">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-5xl">🏆</span>
+          <h3 class="text-3xl font-bold font-kid text-brand-dark mt-2">Sinf Peshqadamlari</h3>
+          <p class="text-slate-500 text-sm">Smart Desk planshetida eng ko'p kitob o'qigan va yulduz to'plagan chempionlar!</p>
+        </div>
+
+        <div id="leaderboardList" class="bg-white rounded-3xl border-2 border-slate-100 shadow-xl overflow-hidden divide-y divide-slate-100">
+          <!-- Filled dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: TEACHER / USTOZ PANEL ================= -->
+    <section id="view-teacher" class="page-view hidden">
+      <div class="bg-white rounded-3xl border-2 border-purple-100 p-6 md:p-8 shadow-xl shadow-purple-50 mb-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 bg-purple-100 text-purple-700 rounded-2xl flex items-center justify-center text-3xl">
+              👩‍🏫
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold font-kid text-brand-dark">Ustoz Boshqaruv Markazi</h3>
+              <p class="text-slate-500 text-sm">Smart Desk planshetlari uchun kitoblar, yangiliklar va monitoring</p>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openAddBookModal()" class="btn-push bg-blue-600 hover:bg-blue-500 text-white font-kid px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-kid">
+              <i data-lucide="book-plus" class="w-4 h-4"></i>
+              <span>Yangi Darslik Joylash</span>
+            </button>
+            <button onclick="openSendNoticeModal()" class="btn-push bg-amber-500 hover:bg-amber-400 text-white font-kid px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-kid">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span>Xabarnoma Yuborish</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Teacher Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-kid font-bold text-blue-600" id="statTotalBooks">10</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">Yuklangan Darsliklar</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-kid font-bold text-emerald-600" id="statActiveStudents">4</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">Faol O'quvchilar</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-kid font-bold text-purple-600" id="statCoursesCount">4</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">To'garak Kurslari</div>
+          </div>
+          <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4 text-center">
+            <div class="text-2xl font-kid font-bold text-pink-600" id="statEventsCount">3</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">Rejalashtirilgan Tadbirlar</div>
+          </div>
+        </div>
+
+        <!-- O'quvchilar monitoringi jadvali -->
+        <h4 class="font-kid font-bold text-lg text-brand-dark mb-3 flex items-center gap-2">
+          <span>📊</span> 1-4 Sinflar O'quvchilari Planshet Faolligi
+        </h4>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-kid">
+                <th class="p-3">O'quvchi</th>
+                <th class="p-3">Sinfi</th>
+                <th class="p-3">O'qilgan kitoblar</th>
+                <th class="p-3">Yulduzlar ⭐</th>
+                <th class="p-3">Tangalar 🪙</th>
+                <th class="p-3">Holati</th>
+              </tr>
+            </thead>
+            <tbody id="teacherStudentsTable" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= INTERACTIVE BOOK READER (POPUP MODAL) ================= -->
+  <div id="readerModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-6 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-4xl h-[92vh] flex flex-col overflow-hidden shadow-2xl border-4 border-amber-300">
+      
+      <!-- Reader Header -->
+      <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 p-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="readerIcon" class="text-3xl">📖</span>
+          <div>
+            <h3 id="readerTitle" class="font-kid font-bold text-xl leading-tight">Darslik Nomi</h3>
+            <p id="readerSubject" class="text-xs font-bold text-amber-100">Ona tili • 1-sinf</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Page indicator -->
+          <div class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-xl text-xs font-bold">
+            <span id="readerCurrentPage">1</span> / <span id="readerTotalPages">120</span> bet
+          </div>
+          <!-- Close button -->
+          <button onclick="closeReaderModal()" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center font-black transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Body (Canvas / Simulated Page) -->
+      <div class="flex-grow p-6 md:p-10 overflow-y-auto bg-[#FDFBF7] flex flex-col justify-between">
+        <div class="max-w-2xl mx-auto w-full">
+          <!-- Sample page content -->
+          <div class="bg-white border-2 border-amber-100 rounded-3xl p-6 md:p-8 shadow-sm">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+              <span class="text-xs font-bold text-slate-400 font-kid uppercase tracking-wider" id="pageChapter">1-BOB: Tanishuv va Qoidalar</span>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Planshet formati</span>
+            </div>
+
+            <div id="pageTextContent" class="space-y-4 text-slate-700 leading-relaxed text-base md:text-lg">
+              <h4 class="text-xl font-kid font-bold text-brand-dark text-center text-amber-600" id="pageHeading">
+                1-Mavzu: Harflar va Raqamlar Olamiga Qadam
+              </h4>
+              <p class="text-center text-5xl py-4" id="pageIllustration">🌈 🔤 📚</p>
+              <p class="text-slate-600">
+                Aziz o'quvchi! Ushbu Smart Desk plansheti orqali siz darsliklarni istalgan vaqtda qulay va qiziqarli tarzda o'rgana olasiz. 
+                Har bir sahifani o'qib chiqqaningizdan so'ng, "Keyingi sahifa" tugmasini bosing va o'quv ballaringizni yig'ing!
+              </p>
+              <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 text-sm font-bold text-amber-800 flex items-center gap-3">
+                <span class="text-2xl">💡</span>
+                <span>Topshiriq: Ushbu mavzuni diqqat bilan o'qing va ustozingiz savollariga tayyor bo'ling!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page Navigation Buttons (Big for touch tablet) -->
+        <div class="max-w-2xl mx-auto w-full flex items-center justify-between gap-4 pt-6">
+          <button onclick="prevPage()" class="btn-push flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-kid font-bold px-6 py-3.5 rounded-2xl text-base shadow-sm">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            <span>Oldingi bet</span>
+          </button>
+
+          <button onclick="completeReadingReward()" class="btn-push flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-kid font-bold px-6 py-3.5 rounded-2xl text-base shadow-kid">
+            <span>⭐ Ball olish (+5 🪙)</span>
+          </button>
+
+          <button onclick="nextPage()" class="btn-push flex items-center gap-2 bg-brand-blue hover:bg-blue-600 text-white font-kid font-bold px-6 py-3.5 rounded-2xl text-base shadow-kid">
+            <span>Keyingi bet</span>
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= LOGIN / USER SWITCH MODAL ================= -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 md:p-8 shadow-2xl border-2 border-slate-100">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3">
+          🔑
+        </div>
+        <h3 class="text-2xl font-kid font-bold text-brand-dark">Smart Deskga Kirish</h3>
+        <p class="text-slate-400 text-xs font-bold">O'quvchi yoki Ustoz PIN-kodini kiriting</p>
+      </div>
+
+      <!-- Quick select sample students for demo on tablets -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tezkor tanlash (Planshet)</label>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="quickFill('Ali Valiyev', '1111')" class="p-2 border border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-100 text-left font-bold text-slate-700">
+            🦁 Ali (1-sinf / PIN: 1111)
+          </button>
+          <button onclick="quickFill('Madina Karimova', '2222')" class="p-2 border border-pink-200 rounded-xl bg-pink-50/50 hover:bg-pink-100 text-left font-bold text-slate-700">
+            🦄 Madina (2-sinf / PIN: 2222)
+          </button>
+          <button onclick="quickFill('Jasur Alimov', '3333')" class="p-2 border border-cyan-200 rounded-xl bg-cyan-50/50 hover:bg-cyan-100 text-left font-bold text-slate-700">
+            🚀 Jasur (3-sinf / PIN: 3333)
+          </button>
+          <button onclick="quickFill('Ustoz Nilufar', '7777')" class="p-2 border border-purple-200 rounded-xl bg-purple-50/50 hover:bg-purple-100 text-left font-bold text-purple-700">
+            👩‍🏫 Ustoz (PIN: 7777)
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Ism yoki PIN</label>
+          <input type="text" id="loginInputName" placeholder="Masalan: Ali Valiyev" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-brand-blue outline-none font-bold text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">PIN-kod (4 xonali)</label>
+          <input type="password" id="loginInputPin" placeholder="Masalan: 1111" maxlength="4" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-brand-blue outline-none font-bold text-sm tracking-widest text-center text-lg">
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button onclick="closeLoginModal()" class="flex-1 py-2.5 rounded-xl border-2 border-slate-200 font-kid font-bold text-slate-600 hover:bg-slate-50">
+          Bekor qilish
+        </button>
+        <button onclick="submitLogin()" class="flex-1 btn-push py-2.5 rounded-xl bg-brand-blue hover:bg-blue-600 text-white font-kid font-bold shadow-kid">
+          Kirish 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADD BOOK MODAL ================= -->
+  <div id="addBookModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl border-2 border-slate-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-kid font-bold text-brand-dark flex items-center gap-2">
+          <span>📚</span> Yangi Maktab Darsligini Qo'shish
+        </h3>
+        <button onclick="closeAddBookModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Kitob nomi</label>
+          <input type="text" id="newBookTitle" placeholder="Masalan: Qiziqarli Matematika" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Fan</label>
+            <input type="text" id="newBookSubject" placeholder="Ona tili, Matematika..." class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Sinf (1-4)</label>
+            <select id="newBookGrade" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold bg-white">
+              <option value="1">1-sinf</option>
+              <option value="2">2-sinf</option>
+              <option value="3">3-sinf</option>
+              <option value="4">4-sinf</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Emodzi belgisi (Muqova uchun)</label>
+          <input type="text" id="newBookIcon" placeholder="Masalan: 📐 yoki 🔤" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Qisqacha tavsif</label>
+          <textarea id="newBookDesc" rows="2" placeholder="O'quvchilar uchun mavzular..." class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button onclick="closeAddBookModal()" class="flex-1 py-2 rounded-xl border border-slate-200 font-bold text-slate-500">Bekor qilish</button>
+        <button onclick="saveNewBook()" class="flex-1 btn-push py-2 rounded-xl bg-brand-blue text-white font-kid font-bold shadow-kid">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CREATE EVENT MODAL ================= -->
+  <div id="addEventModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl border-2 border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-kid font-bold text-brand-dark flex items-center gap-2">
+          <span>🎪</span> Yangi Tadbir / Musobaqa E'loni
+        </h3>
+        <button onclick="closeAddEventModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Tadbir Nomi</label>
+          <input type="text" id="newEventTitle" placeholder="Masalan: 1-sinflar Alifbe bayrami" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Turi</label>
+            <select id="newEventType" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold bg-white">
+              <option value="Musobaqa">Musobaqa 🏆</option>
+              <option value="Tadbir">Tadbir 🎭</option>
+              <option value="Master-klass">Master-klass 💡</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Sana</label>
+            <input type="date" id="newEventDate" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">O'tkazilish joyi</label>
+          <input type="text" id="newEventLocation" placeholder="Faollar zali yoki Smart Desk xonasi" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Batafsil ma'lumot</label>
+          <textarea id="newEventDesc" rows="2" placeholder="Tadbir haqida..." class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button onclick="closeAddEventModal()" class="flex-1 py-2 rounded-xl border border-slate-200 font-bold text-slate-500">Bekor qilish</button>
+        <button onclick="saveNewEvent()" class="flex-1 btn-push py-2 rounded-xl bg-pink-600 text-white font-kid font-bold shadow-kid">E'lon Qilish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CREATE COURSE MODAL ================= -->
+  <div id="addCourseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 md:p-8 shadow-2xl border-2 border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-kid font-bold text-brand-dark flex items-center gap-2">
+          <span>🚀</span> Yangi To'garak yoki Kurs Taklifi
+        </h3>
+        <button onclick="closeAddCourseModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Kurs Nomi</label>
+          <input type="text" id="newCourseTitle" placeholder="Masalan: Yosh Shaxmatchilar to'garagi" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Ustoz / Murabbiy</label>
+            <input type="text" id="newCourseTeacher" placeholder="Ustoz Ismi" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Yo'nalish</label>
+            <input type="text" id="newCourseCategory" placeholder="Mantiq, Sport, San'at" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Narxi (oyiga)</label>
+            <input type="text" id="newCoursePrice" placeholder="Masalan: 120,000 so'm yoki Bepul" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Darslar soni</label>
+            <input type="number" id="newCourseLessons" value="12" class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Kurs haqida</label>
+          <textarea id="newCourseDesc" rows="2" placeholder="Kursda bolalar nimani o'rganishadi..." class="w-full px-4 py-2 border-2 border-slate-200 rounded-xl font-bold"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <button onclick="closeAddCourseModal()" class="flex-1 py-2 rounded-xl border border-slate-200 font-bold text-slate-500">Bekor qilish</button>
+        <button onclick="saveNewCourse()" class="flex-1 btn-push py-2 rounded-xl bg-emerald-600 text-white font-kid font-bold shadow-kid">Kursni Yaratish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NOTIFICATION TOAST ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none font-bold text-sm">
+    <span id="toastIcon">✨</span>
+    <span id="toastMessage">Xabar</span>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 mt-12 text-center text-xs font-bold text-slate-400">
+    Smart Desk Dunya Platformasi • 1-4 Sinflar Boshlang'ich Ta'lim Portali • SQLite & .NET 9 Backend
+  </footer>
+
+  <!-- ================= JAVASCRIPT APP LOGIC ================= -->
+  <script>
+    // Application State
+    let currentUser = {
+      id: 1,
+      name: "Ali Valiyev",
+      role: "student",
+      grade: 1,
+      avatar: "🦁",
+      coins: 120,
+      stars: 15
+    };
+
+    let allBooks = [];
+    let currentFilterGrade = 0;
+    let currentFilterSubject = '';
+    let readingBook = null;
+    let readingCurrentPage = 1;
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      updateUserUI();
+      loadBooks();
+      loadEvents();
+      loadCourses();
+      loadLeaderboard();
+      loadTeacherStats();
+    });
+
+    // Navigation Tabs
+    function navigate(viewName) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(el => {
+        el.classList.remove('border-brand-blue', 'bg-blue-50', 'text-brand-blue');
+        el.classList.add('border-transparent', 'text-slate-600');
+      });
+
+      const targetView = document.getElementById(`view-${viewName}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      const activeTab = document.getElementById(`tab-${viewName}`);
+      if (activeTab && activeTab.classList.contains('nav-tab')) {
+        activeTab.classList.remove('border-transparent', 'text-slate-600');
+        activeTab.classList.add('border-brand-blue', 'bg-blue-50', 'text-brand-blue');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update Header User Details
+    function updateUserUI() {
+      document.getElementById('userNameText').innerText = currentUser.name;
+      document.getElementById('userRoleText').innerText = currentUser.role === 'teacher' ? 'Ustoz / Admin' : `${currentUser.grade}-sinf o'quvchisi`;
+      document.getElementById('userAvatarIcon').innerText = currentUser.avatar;
+      document.getElementById('userCoinsVal').innerText = currentUser.coins;
+      document.getElementById('userStarsVal').innerText = currentUser.stars;
+
+      const rewardBadge = document.getElementById('studentRewardsBadge');
+      if (currentUser.role === 'teacher') {
+        rewardBadge.classList.add('hidden');
+      } else {
+        rewardBadge.classList.remove('hidden');
+      }
+    }
+
+    // Show Toast
+    function showToast(message, icon = '🎉') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').innerText = message;
+      document.getElementById('toastIcon').innerText = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    // ================= BOOKS API & RENDERING =================
+    async function loadBooks() {
+      try {
+        let url = '/api/books';
+        const params = [];
+        if (currentFilterGrade > 0) params.push(`grade=${currentFilterGrade}`);
+        if (currentFilterSubject) params.push(`subject=${encodeURIComponent(currentFilterSubject)}`);
+        if (params.length > 0) url += '?' + params.join('&');
+
+        const res = await fetch(url);
+        allBooks = await res.json();
+        renderBooks(allBooks);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function renderBooks(books) {
+      const grid = document.getElementById('booksGrid');
+      if (!books || books.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400 font-kid">
+            <span class="text-5xl block mb-2">🔍</span>
+            Ushbu bo'limda darsliklar topilmadi.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = books.map(book => `
+        <div onclick="openBookReader(${book.id})" class="btn-push bg-white rounded-3xl p-5 border-2 border-slate-100 hover:border-brand-blue shadow-card-pop cursor-pointer flex flex-col justify-between group transition">
+          <div>
+            <!-- Book Cover -->
+            <div class="h-44 rounded-2xl bg-gradient-to-tr ${book.coverColor} p-4 flex flex-col justify-between text-white shadow-md relative overflow-hidden mb-4">
+              <div class="flex items-center justify-between">
+                <span class="bg-black/20 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold font-kid">
+                  ${book.grade}-sinf
+                </span>
+                <span class="text-xs bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-lg font-bold">${book.pagesCount} bet</span>
+              </div>
+              
+              <div class="text-center my-auto">
+                <span class="text-6xl group-hover:scale-110 transition duration-300 inline-block drop-shadow-md">${book.icon}</span>
+              </div>
+
+              <div class="text-xs font-bold tracking-wide uppercase opacity-90">${book.subject}</div>
+            </div>
+
+            <!-- Book Info -->
+            <h4 class="font-kid font-bold text-lg text-brand-dark group-hover:text-brand-blue transition line-clamp-1 mb-1">
+              ${book.title}
+            </h4>
+            <p class="text-slate-400 text-xs font-bold line-clamp-2 leading-relaxed">
+              ${book.description || "Maktab darsligi, 1-4 sinf o'quvchilari uchun maxsus qulay formatda."}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+              <span>⚡</span> Planshetda o'qish
+            </span>
+            <span class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center font-bold text-sm group-hover:bg-brand-blue group-hover:text-white transition">
+              →
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGrade(grade) {
+      currentFilterGrade = grade;
+      const badge = document.getElementById('currentGradeBadge');
+      badge.innerText = grade === 0 ? "Barcha sinflar (1-4)" : `${grade}-sinf darsliklari`;
+      loadBooks();
+    }
+
+    function filterSubject(subject) {
+      currentFilterSubject = subject;
+      document.querySelectorAll('.subj-btn').forEach(b => {
+        b.classList.remove('bg-brand-blue', 'text-white');
+        b.classList.add('bg-white', 'text-slate-600');
+      });
+      event.target.classList.remove('bg-white', 'text-slate-600');
+      event.target.classList.add('bg-brand-blue', 'text-white');
+      loadBooks();
+    }
+
+    // ================= INTERACTIVE READER =================
+    function openBookReader(bookId) {
+      const book = allBooks.find(b => b.id === bookId);
+      if (!book) return;
+      readingBook = book;
+      readingCurrentPage = 1;
+
+      document.getElementById('readerTitle').innerText = book.title;
+      document.getElementById('readerSubject').innerText = `${book.subject} • ${book.grade}-sinf`;
+      document.getElementById('readerIcon').innerText = book.icon;
+      document.getElementById('readerTotalPages').innerText = book.pagesCount;
+      updatePageContent();
+
+      document.getElementById('readerModal').classList.remove('hidden');
+    }
+
+    function closeReaderModal() {
+      document.getElementById('readerModal').classList.add('hidden');
+    }
+
+    function updatePageContent() {
+      document.getElementById('readerCurrentPage').innerText = readingCurrentPage;
+      document.getElementById('pageChapter').innerText = `${readingCurrentPage}-BOB: Qiziqarli Mavzular`;
+      document.getElementById('pageHeading').innerText = `${readingBook.title} — ${readingCurrentPage}-Dars`;
+    }
+
+    function prevPage() {
+      if (readingCurrentPage > 1) {
+        readingCurrentPage--;
+        updatePageContent();
+      }
+    }
+
+    function nextPage() {
+      if (readingCurrentPage < readingBook.pagesCount) {
+        readingCurrentPage++;
+        updatePageContent();
+      }
+    }
+
+    async function completeReadingReward() {
+      try {
+        const res = await fetch('/api/books/read', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            studentId: currentUser.id,
+            bookId: readingBook.id,
+            pagesRead: readingCurrentPage
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentUser.coins += data.earnedCoins;
+          currentUser.stars += data.earnedStars;
+          updateUserUI();
+          showToast(`Barakalla! +${data.earnedCoins} tanga va +${data.earnedStars} yulduz berildi! ⭐`, '🎉');
+          loadLeaderboard();
+          loadTeacherStats();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ================= EVENTS API & RENDERING =================
+    async function loadEvents() {
+      try {
+        const res = await fetch('/api/events');
+        const events = await res.json();
+        const grid = document.getElementById('eventsGrid');
+        grid.innerHTML = events.map(ev => `
+          <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 shadow-card-pop flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${ev.bannerColor} text-white flex items-center justify-center text-2xl shadow-md">
+                  ${ev.icon}
+                </span>
+                <span class="bg-purple-100 text-purple-700 font-kid font-bold text-xs px-3 py-1 rounded-full">
+                  ${ev.type}
+                </span>
+              </div>
+              <h4 class="font-kid font-bold text-xl text-brand-dark mb-2">${ev.title}</h4>
+              <p class="text-slate-500 text-xs font-bold leading-relaxed mb-4">${ev.description}</p>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-100 text-xs font-bold text-slate-500">
+              <div class="flex items-center gap-2">
+                <span>📅</span> <span>Sana: ${ev.date}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span>📍</span> <span>Manzil: ${ev.location}</span>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <span class="text-indigo-600 font-kid text-sm">👥 ${ev.participantsCount} nafar qatnashchi</span>
+                <button onclick="joinEvent(${ev.id})" class="btn-push bg-purple-600 hover:bg-purple-500 text-white font-kid px-4 py-1.5 rounded-xl text-xs font-bold shadow-kid">
+                  Qatnashish
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function joinEvent(id) {
+      showToast("Tadbirga muvaffaqiyatli ro'yxatdan o'tdingiz! 🎉", "✅");
+    }
+
+    // ================= COURSES API & RENDERING =================
+    async function loadCourses() {
+      try {
+        const res = await fetch('/api/courses');
+        const courses = await res.json();
+        const grid = document.getElementById('coursesGrid');
+        grid.innerHTML = courses.map(c => `
+          <div class="bg-white rounded-3xl p-6 border-2 border-slate-100 shadow-card-pop flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl shadow-sm">
+                  ${c.icon}
+                </span>
+                <span class="bg-emerald-100 text-emerald-800 font-kid font-bold text-xs px-3 py-1 rounded-full">
+                  ${c.badge}
+                </span>
+              </div>
+              <h4 class="font-kid font-bold text-xl text-brand-dark mb-1">${c.title}</h4>
+              <p class="text-xs font-bold text-brand-blue mb-2">Ustoz: ${c.teacherName}</p>
+              <p class="text-slate-500 text-xs font-bold leading-relaxed mb-4">${c.description}</p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-3 text-xs font-bold text-slate-500">
+                <span>📖 ${c.lessonsCount} ta dars</span>
+                <span class="text-amber-500">⭐ ${c.rating}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="font-kid font-bold text-base text-brand-dark">${c.price}</div>
+                <button onclick="enrollCourse('${c.title}')" class="btn-push bg-emerald-500 hover:bg-emerald-600 text-white font-kid font-bold px-4 py-2 rounded-xl text-xs shadow-kid">
+                  Yozilish 🚀
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function enrollCourse(title) {
+      showToast(`"${title}" kursiga arizangiz ustozga yuborildi!`, "🚀");
+    }
+
+    // ================= LEADERBOARD =================
+    async function loadLeaderboard() {
+      try {
+        const res = await fetch('/api/students');
+        const students = await res.json();
+        const list = document.getElementById('leaderboardList');
+        list.innerHTML = students.map((st, idx) => `
+          <div class="p-4 md:p-5 flex items-center justify-between hover:bg-slate-50 transition">
+            <div class="flex items-center gap-4">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center font-kid font-bold text-lg ${idx === 0 ? 'bg-amber-400 text-slate-900 shadow-md' : idx === 1 ? 'bg-slate-300 text-slate-800' : idx === 2 ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-500'}">
+                ${idx + 1}
+              </div>
+              <div class="text-3xl">${st.avatar}</div>
+              <div>
+                <h4 class="font-kid font-bold text-base text-brand-dark">${st.name}</h4>
+                <p class="text-xs font-bold text-slate-400">${st.grade}-sinf • ${st.readCount} ta darslik o'qigan</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1 font-kid font-bold text-amber-500 text-base">
+                <span>🪙</span> ${st.coins}
+              </div>
+              <div class="flex items-center gap-1 font-kid font-bold text-purple-600 text-base">
+                <span>⭐</span> ${st.stars}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ================= TEACHER PANEL & STATS =================
+    async function loadTeacherStats() {
+      try {
+        const resStudents = await fetch('/api/students');
+        const students = await resStudents.json();
+        document.getElementById('statActiveStudents').innerText = students.length;
+
+        const tbody = document.getElementById('teacherStudentsTable');
+        tbody.innerHTML = students.map(s => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-slate-800 flex items-center gap-2">
+              <span>${s.avatar}</span> <span>${s.name}</span>
+            </td>
+            <td class="p-3 font-bold text-slate-600">${s.grade}-sinf</td>
+            <td class="p-3 font-bold text-blue-600">${s.readCount} ta kitob</td>
+            <td class="p-3 font-bold text-purple-600">⭐ ${s.stars}</td>
+            <td class="p-3 font-bold text-amber-600">🪙 ${s.coins}</td>
+            <td class="p-3">
+              <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Faol (Planshetda)</span>
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ================= AUTH / SWITCH USER =================
+    function openLoginModal() {
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function quickFill(name, pin) {
+      document.getElementById('loginInputName').value = name;
+      document.getElementById('loginInputPin').value = pin;
+      submitLogin();
+    }
+
+    async function submitLogin() {
+      const name = document.getElementById('loginInputName').value;
+      const pin = document.getElementById('loginInputPin').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, pin })
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentUser = data.user;
+          updateUserUI();
+          closeLoginModal();
+          showToast(`Xush kelibsiz, ${currentUser.name}! 🎒`, "🎉");
+          if (currentUser.role === 'teacher') {
+            navigate('teacher');
+          } else {
+            navigate('home');
+          }
+        } else {
+          alert(data.message || "Xatolik yuz berdi!");
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ================= MODAL ACTIONS (ADD BOOK, EVENT, COURSE) =================
+    function openAddBookModal() { document.getElementById('addBookModal').classList.remove('hidden'); }
+    function closeAddBookModal() { document.getElementById('addBookModal').classList.add('hidden'); }
+
+    async function saveNewBook() {
+      const title = document.getElementById('newBookTitle').value;
+      const subject = document.getElementById('newBookSubject').value;
+      const grade = parseInt(document.getElementById('newBookGrade').value);
+      const icon = document.getElementById('newBookIcon').value || '📖';
+      const description = document.getElementById('newBookDesc').value;
+
+      if (!title || !subject) {
+        alert("Iltimos, kitob nomi va fanni kiriting!");
+        return;
+      }
+
+      await fetch('/api/books', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, subject, grade, icon, description, pagesCount: 120 })
+      });
+
+      closeAddBookModal();
+      showToast("Yangi darslik muvaffaqiyatli saqlandi! 📚", "✅");
+      loadBooks();
+    }
+
+    function openCreateEventModal() { document.getElementById('addEventModal').classList.remove('hidden'); }
+    function closeAddEventModal() { document.getElementById('addEventModal').classList.add('hidden'); }
+
+    async function saveNewEvent() {
+      const title = document.getElementById('newEventTitle').value;
+      const type = document.getElementById('newEventType').value;
+      const date = document.getElementById('newEventDate').value || '2026-12-20';
+      const location = document.getElementById('newEventLocation').value || 'Maktab zali';
+      const description = document.getElementById('newEventDesc').value;
+
+      if (!title) return alert("Tadbir nomini kiriting!");
+
+      await fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, type, date, location, description })
+      });
+
+      closeAddEventModal();
+      showToast("Yangi tadbir e'lon qilindi! 🎪", "✅");
+      loadEvents();
+    }
+
+    function openCreateCourseModal() { document.getElementById('addCourseModal').classList.remove('hidden'); }
+    function closeAddCourseModal() { document.getElementById('addCourseModal').classList.add('hidden'); }
+
+    async function saveNewCourse() {
+      const title = document.getElementById('newCourseTitle').value;
+      const teacherName = document.getElementById('newCourseTeacher').value || 'Ustoz';
+      const category = document.getElementById('newCourseCategory').value || 'To\'garak';
+      const price = document.getElementById('newCoursePrice').value || '100,000 so\'m';
+      const lessonsCount = parseInt(document.getElementById('newCourseLessons').value) || 12;
+      const description = document.getElementById('newCourseDesc').value;
+
+      if (!title) return alert("Kurs nomini kiriting!");
+
+      await fetch('/api/courses', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, teacherName, category, price, lessonsCount, description, isPremium: true })
+      });
+
+      closeAddCourseModal();
+      showToast("Yangi to'garak kursi qo'shildi! 🚀", "✅");
+      loadCourses();
+    }
+
+    function openSendNoticeModal() {
+      const msg = prompt("Barcha o'quvchilar planshetiga yuboriladigan xabar matnini kiriting:");
+      if (msg) {
+        fetch('/api/notifications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: "Ustozdan E'lon", message: msg, type: "teacher_notice" })
+        });
+        showToast("Xabarnoma barcha planshetlarga yuborildi! 📢", "✅");
+      }
+    }
+  </script>
+</body>
+</html>
